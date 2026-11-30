@@ -24,12 +24,17 @@ package org.verapdf.gf.model.tools;
 import org.verapdf.as.ASAtom;
 import org.verapdf.cos.COSKey;
 import org.verapdf.cos.COSObject;
+import org.verapdf.gf.model.factory.operators.GraphicState;
 import org.verapdf.gf.model.factory.operators.RenderingMode;
 import org.verapdf.gf.model.impl.operator.markedcontent.GFOpMarkedContent;
 import org.verapdf.pd.PDOutlineItem;
+import org.verapdf.pd.PDResourcesHandler;
 import org.verapdf.pd.font.PDFont;
 import org.verapdf.pd.font.PDType0Font;
 import org.verapdf.pd.structure.StructureElementAccessObject;
+
+import java.util.List;
+import java.util.Objects;
 
 public final class GFIDGenerator {
 
@@ -70,6 +75,13 @@ public final class GFIDGenerator {
 				String.valueOf(structureElementAccessObject.hashCode());
 		return fontID + ' ' + fontName + ' ' + glyphCode + ' ' + renderingMode + ' ' +
 				markedContentID + ' ' + structureElementAccessID + ' ' + isRealContent;
+	}
+
+	public static String generateID(PDResourcesHandler resourcesHandler,GraphicState inheritedGraphicState, 
+									StructureElementAccessObject structureElementAccessObject, COSObject parentStructElem, 
+									List<String> parentsTags, String defaultLang, boolean isSignature, COSKey parentObjectKey) {
+		return String.valueOf(Objects.hash(resourcesHandler, inheritedGraphicState, structureElementAccessObject,
+				parentStructElem, parentsTags, defaultLang, isSignature, parentObjectKey));
 	}
 
 	public static String generateID(PDFont rawFont, RenderingMode renderingMode) {

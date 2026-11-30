@@ -30,6 +30,7 @@ import org.verapdf.gf.model.impl.operator.markedcontent.GFOp_BMC;
 import org.verapdf.gf.model.impl.operator.markedcontent.GFOp_EMC;
 import org.verapdf.gf.model.impl.pd.gfse.contents.GFSEMarkedContent;
 import org.verapdf.gf.model.impl.pd.gfse.contents.GFSEUnmarkedContent;
+import org.verapdf.gf.model.tools.GFIDGenerator;
 import org.verapdf.pd.PDResourcesHandler;
 import org.verapdf.model.pdlayer.PDSemanticContentStream;
 import org.verapdf.model.selayer.SEContentItem;
@@ -74,6 +75,8 @@ public class GFPDSemanticContentStream extends GFPDContentStream implements PDSe
 				parentsTags, parentObjectKey);
 		this.defaultLang = defaultLang;
 		this.isSignature = isSignature;
+		this.id = this.id != null ? this.id + " " + GFIDGenerator.generateID(resourcesHandler, inheritedGraphicState, 
+				structureElementAccessObject, parentStructElem, parentsTags, defaultLang, isSignature, parentObjectKey) : null;
 	}
 
 	@Override
