@@ -77,11 +77,14 @@ public final class GFIDGenerator {
 				markedContentID + ' ' + structureElementAccessID + ' ' + isRealContent;
 	}
 
-	public static String generateID(PDResourcesHandler resourcesHandler,GraphicState inheritedGraphicState, 
+	public static String generateID(PDResourcesHandler resourcesHandler, GraphicState inheritedGraphicState, 
 									StructureElementAccessObject structureElementAccessObject, COSObject parentStructElem, 
 									List<String> parentsTags, String defaultLang, boolean isSignature, COSKey parentObjectKey) {
-		return String.valueOf(Objects.hash(resourcesHandler, inheritedGraphicState, structureElementAccessObject,
-				parentStructElem, parentsTags, defaultLang, isSignature, parentObjectKey));
+		COSKey parentStructElemKey = parentStructElem == null ? null : parentStructElem.getObjectKey();
+		return String.valueOf(Objects.hash(parentObjectKey == null ? null : generateID(parentObjectKey),
+				parentStructElemKey == null ? null : generateID(parentStructElemKey),
+				structureElementAccessObject == null ? null : structureElementAccessObject.hashCode(),
+				parentsTags, defaultLang, isSignature));
 	}
 
 	public static String generateID(PDFont rawFont, RenderingMode renderingMode) {
