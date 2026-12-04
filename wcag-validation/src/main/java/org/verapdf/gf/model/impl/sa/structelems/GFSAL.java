@@ -23,7 +23,9 @@ package org.verapdf.gf.model.impl.sa.structelems;
 import org.verapdf.gf.model.impl.sa.GFSAStructElem;
 import org.verapdf.model.salayer.SAL;
 import org.verapdf.pd.structure.PDStructElem;
+import org.verapdf.tools.AttributeHelper;
 import org.verapdf.tools.TaggedPDFConstants;
+import org.verapdf.wcag.algorithms.semanticalgorithms.utils.ListUtils;
 
 public class GFSAL extends GFSAStructElem implements SAL {
 
@@ -31,5 +33,15 @@ public class GFSAL extends GFSAStructElem implements SAL {
 
     public GFSAL(PDStructElem structElemDictionary, String parentStandardTags) {
         super(structElemDictionary, TaggedPDFConstants.L, L_STRUCTURE_ELEMENT_TYPE, parentStandardTags);
+    }
+
+    @Override
+    public String getListNumbering() {
+        return AttributeHelper.getListNumberingWithoutDefault(structElemDictionary.getObject());
+    }
+
+    @Override
+    public Boolean getisOrderedList() {
+        return ListUtils.isOrderedList(this.getNode());
     }
 }
