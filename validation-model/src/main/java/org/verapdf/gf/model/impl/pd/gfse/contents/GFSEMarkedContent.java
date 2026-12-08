@@ -57,12 +57,20 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
     public static final String LANG = "Lang";
 
     private final GFOpMarkedContent operator;
+    private final int operatorIndex;
 
     public GFSEMarkedContent(GFOpMarkedContent operator, List<Operator> operators, COSObject parentStructElem, 
                              List<String> parentsTags, String defaultLang, boolean isSignature) {
+        this(operator, operators, parentStructElem, parentsTags, defaultLang, isSignature, -1);
+    }
+
+    public GFSEMarkedContent(GFOpMarkedContent operator, List<Operator> operators, COSObject parentStructElem,
+                             List<String> parentsTags, String defaultLang, boolean isSignature,
+                             int operatorIndex) {
         super(MARKED_CONTENT_TYPE, operators, getParentStructElement(parentStructElem, operator), parentsTags, defaultLang, 
-                isSignature);
+                isSignature, operatorIndex >= 0 ? operatorIndex + 1 : -1);
         this.operator = operator;
+        this.operatorIndex = operatorIndex;
     }
 
     @Override
@@ -85,6 +93,7 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
         List<SEContentItem> list = new ArrayList<>();
         for (int i = 0; i < operators.size(); i++) {
             Operator op = operators.get(i);
+            int itemOperatorIndex = operatorIndexOffset >= 0 ? operatorIndexOffset + i : -1;
             String type = op.getObjectType();
             if (GFOp_BDC.OP_BDC_TYPE.equals(type) || GFOp_BMC.OP_BMC_TYPE.equals(type)) {
                 markedContentStack.push(i);
@@ -94,23 +103,24 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
                     if (markedContentStack.empty()) {
                         list.add(new GFSEMarkedContent((GFOpMarkedContent)operators.get(markedContentIndex), 
                                 operators.subList(markedContentIndex + 1, i + 1),
-                                parentStructElem, parentsTags, defaultLang, isSignature));
+                                parentStructElem, parentsTags, defaultLang, isSignature,
+                                operatorIndex >= 0 ? operatorIndex + markedContentIndex + 1 : -1));
                     }
                 }
             }
             if (markedContentStack.empty()) {
                 if (op instanceof GFOpTextShow) {
-                    list.add(new GFSETextItem((GFOpTextShow)op, this));
+                    list.add(new GFSETextItem((GFOpTextShow)op, this, itemOperatorIndex));
                 } else if (op instanceof GFOp_sh) {
-                    list.add(new GFSEShadingItem((GFOp_sh)op, this));
+                    list.add(new GFSEShadingItem((GFOp_sh)op, this, itemOperatorIndex));
                 } else if (op instanceof GFOpPathPaint && !(op instanceof GFOp_n)) {
-                    list.add(new GFSELineArtItem((GFOpPathPaint)op, this));
+                    list.add(new GFSELineArtItem((GFOpPathPaint)op, this, itemOperatorIndex));
                 } else if (op instanceof GFOp_EI) {
-                    list.add(new GFSEInlineImageItem((GFOp_EI)op, this));
+                    list.add(new GFSEInlineImageItem((GFOp_EI)op, this, itemOperatorIndex));
                 } else if (op instanceof GFOp_Do) {
                     PDXObject xObject = ((GFOp_Do)op).getXObject();
                     if (xObject != null && ASAtom.IMAGE.getValue().equals(xObject.getSubtype())) {
-                        list.add(new GFSEImageXObjectItem((GFOp_Do)op, (GFPDXImage)xObject, this));
+                        list.add(new GFSEImageXObjectItem((GFOp_Do)op, (GFPDXImage)xObject, this, itemOperatorIndex));
                     }
                 }
             }
@@ -137,7 +147,12 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
     @Override
     public String getExtraContext() {
         Long mcid = operator.getInheritedMCID();
-        return mcid != null ? "mcid:" + mcid : null;
+        String context = mcid != null ? "mcid:" + mcid : null;
+        if (operatorIndex >= 0) {
+            String operatorContext = "operatorIndex:" + operatorIndex;
+            return context != null ? context + ", " + operatorContext : operatorContext;
+        }
+        return context;
     }
 
     @Override

@@ -35,7 +35,12 @@ public class GFSEImageXObjectItem extends GFSEImageItem implements SEImageXObjec
     private final GFPDXImage image;
 
     public GFSEImageXObjectItem(GFOp_Do operator, GFPDXImage image, GFSEGroupedContent groupedContent) {
-        super(IMAGE_X_OBJECT_ITEM_TYPE, groupedContent);
+        this(operator, image, groupedContent, -1);
+    }
+
+    public GFSEImageXObjectItem(GFOp_Do operator, GFPDXImage image, GFSEGroupedContent groupedContent,
+                                int operatorIndex) {
+        super(IMAGE_X_OBJECT_ITEM_TYPE, groupedContent, operatorIndex);
         this.operator = operator;
         this.image = image;
     }

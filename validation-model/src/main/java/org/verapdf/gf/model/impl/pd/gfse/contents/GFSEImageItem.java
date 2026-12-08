@@ -33,6 +33,10 @@ public class GFSEImageItem extends GFSEGraphicContentItem implements SEImageItem
         super(objectType, groupedContent);
     }
 
+    public GFSEImageItem(String objectType, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(objectType, groupedContent, operatorIndex);
+    }
+
     @Override
     public String getitemType() {
         return IMAGE_CONTENT_ITEM_TYPE;

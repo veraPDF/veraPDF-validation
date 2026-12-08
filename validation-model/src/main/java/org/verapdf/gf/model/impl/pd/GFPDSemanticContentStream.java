@@ -102,7 +102,7 @@ public class GFPDSemanticContentStream extends GFPDContentStream implements PDSe
 			if (GFOp_BDC.OP_BDC_TYPE.equals(type) || GFOp_BMC.OP_BMC_TYPE.equals(type)) {
 				if (markedContentStack.empty() && i != markedContentIndex + 1) {
 					list.add(new GFSEUnmarkedContent(operators.subList(unmarkedContentIndex, i), parentStructElem,
-							parentsTags, defaultLang, isSignature));
+							parentsTags, defaultLang, isSignature, unmarkedContentIndex));
 				}
 				markedContentStack.push(i);
 			} else if (GFOp_EMC.OP_EMC_TYPE.equals(type)) {
@@ -111,7 +111,7 @@ public class GFPDSemanticContentStream extends GFPDContentStream implements PDSe
 					if (markedContentStack.empty()) {
 						list.add(new GFSEMarkedContent((GFOpMarkedContent)operators.get(markedContentIndex), 
 								operators.subList(markedContentIndex + 1, i + 1), parentStructElem,
-								parentsTags, defaultLang, isSignature));
+								parentsTags, defaultLang, isSignature, markedContentIndex));
 						markedContentIndex = i;
 						unmarkedContentIndex = i + 1;
 					}
@@ -120,7 +120,7 @@ public class GFPDSemanticContentStream extends GFPDContentStream implements PDSe
 		}
 		if (unmarkedContentIndex != operators.size()) {
 			list.add(new GFSEUnmarkedContent(operators.subList(unmarkedContentIndex, operators.size()),
-					parentStructElem, parentsTags, defaultLang, isSignature));
+					parentStructElem, parentsTags, defaultLang, isSignature, unmarkedContentIndex));
 		}
 		return Collections.unmodifiableList(list);
 	}
