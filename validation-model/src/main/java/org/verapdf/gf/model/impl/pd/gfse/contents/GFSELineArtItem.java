@@ -35,7 +35,11 @@ public class GFSELineArtItem extends GFSEGraphicContentItem implements SELineArt
     private final GFOpPathPaint opPathPaint;
 
     public GFSELineArtItem(GFOpPathPaint opPathPaint, GFSEGroupedContent groupedContent) {
-        super(LINE_ART_ITEM_TYPE, groupedContent);
+        this(opPathPaint, groupedContent, -1);
+    }
+
+    public GFSELineArtItem(GFOpPathPaint opPathPaint, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(LINE_ART_ITEM_TYPE, groupedContent, operatorIndex);
         this.opPathPaint = opPathPaint;
     }
 
