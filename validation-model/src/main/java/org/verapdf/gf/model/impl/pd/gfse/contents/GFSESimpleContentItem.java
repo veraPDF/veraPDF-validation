@@ -31,16 +31,15 @@ import java.util.List;
 public abstract class GFSESimpleContentItem extends GFSEContentItem implements SESimpleContentItem {
 
     protected final GFSEGroupedContent groupedContent;
-    private final int operatorIndex;
 
     public GFSESimpleContentItem(String objectType, GFSEGroupedContent groupedContent) {
-        this(objectType, groupedContent, -1);
+        super(objectType);
+        this.groupedContent = groupedContent;
     }
 
     public GFSESimpleContentItem(String objectType, GFSEGroupedContent groupedContent, int operatorIndex) {
-        super(objectType);
+        super(objectType, operatorIndex >= 0 ? operatorIndex : null);
         this.groupedContent = groupedContent;
-        this.operatorIndex = operatorIndex;
     }
 
     @Override
@@ -104,11 +103,6 @@ public abstract class GFSESimpleContentItem extends GFSEContentItem implements S
     @Override
     public String getExtraContext() {
         Long mcid = groupedContent.getMCID();
-        String context = mcid != null ? "mcid:" + mcid : null;
-        if (operatorIndex >= 0) {
-            String operatorContext = "operatorIndex:" + operatorIndex;
-            return context != null ? context + ", " + operatorContext : operatorContext;
-        }
-        return context;
+        return appendOperatorIndex(mcid != null ? "mcid:" + mcid : null);
     }
 }

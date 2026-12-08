@@ -57,20 +57,25 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
     public static final String LANG = "Lang";
 
     private final GFOpMarkedContent operator;
-    private final int operatorIndex;
 
     public GFSEMarkedContent(GFOpMarkedContent operator, List<Operator> operators, COSObject parentStructElem, 
                              List<String> parentsTags, String defaultLang, boolean isSignature) {
-        this(operator, operators, parentStructElem, parentsTags, defaultLang, isSignature, -1);
+        this(operator, operators, parentStructElem, parentsTags, defaultLang, isSignature, (Integer)null);
     }
 
     public GFSEMarkedContent(GFOpMarkedContent operator, List<Operator> operators, COSObject parentStructElem,
                              List<String> parentsTags, String defaultLang, boolean isSignature,
                              int operatorIndex) {
-        super(MARKED_CONTENT_TYPE, operators, getParentStructElement(parentStructElem, operator), parentsTags, defaultLang, 
-                isSignature, operatorIndex >= 0 ? operatorIndex + 1 : -1);
+        this(operator, operators, parentStructElem, parentsTags, defaultLang, isSignature,
+                operatorIndex >= 0 ? operatorIndex : null);
+    }
+
+    public GFSEMarkedContent(GFOpMarkedContent operator, List<Operator> operators, COSObject parentStructElem,
+                             List<String> parentsTags, String defaultLang, boolean isSignature,
+                             Integer operatorIndex) {
+        super(MARKED_CONTENT_TYPE, operators, getParentStructElement(parentStructElem, operator), parentsTags, defaultLang,
+                isSignature, operatorIndex, operatorIndex != null ? operatorIndex + 1 : null);
         this.operator = operator;
-        this.operatorIndex = operatorIndex;
     }
 
     @Override
@@ -93,7 +98,7 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
         List<SEContentItem> list = new ArrayList<>();
         for (int i = 0; i < operators.size(); i++) {
             Operator op = operators.get(i);
-            int itemOperatorIndex = operatorIndexOffset >= 0 ? operatorIndexOffset + i : -1;
+            int itemOperatorIndex = operatorIndexOffset != null ? operatorIndexOffset + i : -1;
             String type = op.getObjectType();
             if (GFOp_BDC.OP_BDC_TYPE.equals(type) || GFOp_BMC.OP_BMC_TYPE.equals(type)) {
                 markedContentStack.push(i);
@@ -104,7 +109,7 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
                         list.add(new GFSEMarkedContent((GFOpMarkedContent)operators.get(markedContentIndex), 
                                 operators.subList(markedContentIndex + 1, i + 1),
                                 parentStructElem, parentsTags, defaultLang, isSignature,
-                                operatorIndex >= 0 ? operatorIndex + markedContentIndex + 1 : -1));
+                                operatorIndex != null ? operatorIndex + markedContentIndex + 1 : null));
                     }
                 }
             }
@@ -147,12 +152,7 @@ public class GFSEMarkedContent extends GFSEGroupedContent implements SEMarkedCon
     @Override
     public String getExtraContext() {
         Long mcid = operator.getInheritedMCID();
-        String context = mcid != null ? "mcid:" + mcid : null;
-        if (operatorIndex >= 0) {
-            String operatorContext = "operatorIndex:" + operatorIndex;
-            return context != null ? context + ", " + operatorContext : operatorContext;
-        }
-        return context;
+        return appendOperatorIndex(mcid != null ? "mcid:" + mcid : null);
     }
 
     @Override

@@ -46,16 +46,23 @@ public abstract class GFSEGroupedContent extends GFSEContentItem implements SEGr
     protected final boolean isSignature;
     protected final String defaultLang;
     protected final Boolean isTaggedContent;
-    protected final int operatorIndexOffset;
+    protected final Integer operatorIndexOffset;
     
     public GFSEGroupedContent(String objectType, List<Operator> operators, COSObject parentStructElem, List<String> parentsTags, String defaultLang,
                               boolean isSignature) {
-        this(objectType, operators, parentStructElem, parentsTags, defaultLang, isSignature, -1);
+        this(objectType, operators, parentStructElem, parentsTags, defaultLang, isSignature, null, null);
     }
 
     public GFSEGroupedContent(String objectType, List<Operator> operators, COSObject parentStructElem, List<String> parentsTags, String defaultLang,
                               boolean isSignature, int operatorIndexOffset) {
-        super(objectType);
+        this(objectType, operators, parentStructElem, parentsTags, defaultLang, isSignature, null,
+                operatorIndexOffset >= 0 ? operatorIndexOffset : null);
+    }
+
+    public GFSEGroupedContent(String objectType, List<Operator> operators, COSObject parentStructElem,
+                              List<String> parentsTags, String defaultLang, boolean isSignature,
+                              Integer operatorIndex, Integer operatorIndexOffset) {
+        super(objectType, operatorIndex);
         this.operators = operators;
         this.parentStructElem = parentStructElem;
         this.parentsTags = parentsTags;
