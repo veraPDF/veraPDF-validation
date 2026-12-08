@@ -33,7 +33,11 @@ public class GFSEInlineImageItem extends GFSEImageItem implements SEInlineImageI
     private final GFOp_EI operator;
 
     public GFSEInlineImageItem(GFOp_EI operator, GFSEGroupedContent groupedContent) {
-        super(INLINE_IMAGE_ITEM_TYPE, groupedContent);
+        this(operator, groupedContent, -1);
+    }
+
+    public GFSEInlineImageItem(GFOp_EI operator, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(INLINE_IMAGE_ITEM_TYPE, groupedContent, operatorIndex);
         this.operator = operator;
     }
 }

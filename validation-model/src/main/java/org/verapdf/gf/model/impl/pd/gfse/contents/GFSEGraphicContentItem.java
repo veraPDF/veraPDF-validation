@@ -30,4 +30,8 @@ public abstract class GFSEGraphicContentItem extends GFSESimpleContentItem imple
     public GFSEGraphicContentItem(String objectType, GFSEGroupedContent groupedContent) {
         super(objectType, groupedContent);
     }
+
+    public GFSEGraphicContentItem(String objectType, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(objectType, groupedContent, operatorIndex);
+    }
 }

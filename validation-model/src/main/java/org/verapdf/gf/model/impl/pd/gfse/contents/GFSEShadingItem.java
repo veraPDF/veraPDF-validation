@@ -34,7 +34,11 @@ public class GFSEShadingItem extends GFSESimpleContentItem implements SEShadingI
     private final GFOp_sh op_sh;
 
     public GFSEShadingItem(GFOp_sh op_sh, GFSEGroupedContent groupedContent) {
-        super(SHADING_ITEM_TYPE, groupedContent);
+        this(op_sh, groupedContent, -1);
+    }
+
+    public GFSEShadingItem(GFOp_sh op_sh, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(SHADING_ITEM_TYPE, groupedContent, operatorIndex);
         this.op_sh = op_sh;
     }
 
