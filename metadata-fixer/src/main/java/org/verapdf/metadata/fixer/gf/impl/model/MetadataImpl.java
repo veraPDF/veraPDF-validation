@@ -44,6 +44,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -285,7 +286,7 @@ public class MetadataImpl implements Metadata {
 
     public void addPDFAIdentificationSchema(MetadataFixerResultImpl.Builder resultBuilder, PDFAFlavour flavour) {
         int part = flavour.getPart().getPartNumber();
-        String conformance = !PDFFlavours.isFlavour(flavour, PDFAFlavour.PDFA_4)  ? flavour.getLevel().getCode().toUpperCase() : null;
+        String conformance = !PDFFlavours.isFlavour(flavour, PDFAFlavour.PDFA_4)  ? flavour.getLevel().getCode().toUpperCase(Locale.ROOT) : null;
         boolean isBadPart = true;
         boolean isMissingPart = false;
         try {
@@ -359,7 +360,7 @@ public class MetadataImpl implements Metadata {
     private boolean isWrongPDFAIdentification(PDFAFlavour flavour) {
         try {
             int part = flavour.getPart().getPartNumber();
-            String conformance = !PDFFlavours.isFlavour(flavour, PDFAFlavour.PDFA_4) ? flavour.getLevel().getCode().toUpperCase() : null;
+            String conformance = !PDFFlavours.isFlavour(flavour, PDFAFlavour.PDFA_4) ? flavour.getLevel().getCode().toUpperCase(Locale.ROOT) : null;
             Integer schemaPart = this.metadata.getPDFAIdentificationPart();
             String schemaConformance = this.metadata.getPDFAIdentificationConformance();
             return schemaPart != part ||
