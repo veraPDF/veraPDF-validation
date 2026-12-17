@@ -77,6 +77,21 @@ public class GFJPEG2000 extends GFExternal implements JPEG2000 {
     }
 
     @Override
+    public Long getminComponentBitDepth() {
+        return this.jpeg2000.getMinComponentBitDepth();
+    }
+
+    @Override
+    public Long getmaxComponentBitDepth() {
+        return this.jpeg2000.getMaxComponentBitDepth();
+    }
+
+    @Override
+    public Boolean getcolorChannelBitDepthsEqual() {
+        return this.jpeg2000.getColorChannelBitDepthsEqual();
+    }
+
+    @Override
     public Boolean gethasColorSpace() {
         return hasColorSpace;
     }
