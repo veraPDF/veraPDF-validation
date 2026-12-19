@@ -19,12 +19,12 @@ public class GFAAddActionCatalog extends GFAObject implements AAddActionCatalog 
 	@Override
 	public List<? extends org.verapdf.model.baselayer.Object> getLinkedObjects(String link) {
 		switch (link) {
-			case "DC":
-				return getDC();
 			case "DP":
 				return getDP();
 			case "DS":
 				return getDS();
+			case "WC":
+				return getWC();
 			case "WP":
 				return getWP();
 			case "WS":
@@ -32,32 +32,6 @@ public class GFAAddActionCatalog extends GFAObject implements AAddActionCatalog 
 			default:
 				return super.getLinkedObjects(link);
 		}
-	}
-
-	private List<AActionECMAScript> getDC() {
-		switch (StaticContainers.getFlavour()) {
-			case ARLINGTON1_4:
-			case ARLINGTON1_5:
-			case ARLINGTON1_6:
-			case ARLINGTON1_7:
-			case ARLINGTON2_0:
-				return getDC1_4();
-			default:
-				return Collections.emptyList();
-		}
-	}
-
-	private List<AActionECMAScript> getDC1_4() {
-		COSObject object = getDCValue();
-		if (object == null) {
-			return Collections.emptyList();
-		}
-		if (object.getType() == COSObjType.COS_DICT) {
-			List<AActionECMAScript> list = new ArrayList<>(1);
-			list.add(new GFAActionECMAScript((COSDictionary)object.getDirectBase(), this.baseObject, "DC"));
-			return Collections.unmodifiableList(list);
-		}
-		return Collections.emptyList();
 	}
 
 	private List<AActionECMAScript> getDP() {
@@ -107,6 +81,32 @@ public class GFAAddActionCatalog extends GFAObject implements AAddActionCatalog 
 		if (object.getType() == COSObjType.COS_DICT) {
 			List<AActionECMAScript> list = new ArrayList<>(1);
 			list.add(new GFAActionECMAScript((COSDictionary)object.getDirectBase(), this.baseObject, "DS"));
+			return Collections.unmodifiableList(list);
+		}
+		return Collections.emptyList();
+	}
+
+	private List<AActionECMAScript> getWC() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return getWC1_4();
+			default:
+				return Collections.emptyList();
+		}
+	}
+
+	private List<AActionECMAScript> getWC1_4() {
+		COSObject object = getWCValue();
+		if (object == null) {
+			return Collections.emptyList();
+		}
+		if (object.getType() == COSObjType.COS_DICT) {
+			List<AActionECMAScript> list = new ArrayList<>(1);
+			list.add(new GFAActionECMAScript((COSDictionary)object.getDirectBase(), this.baseObject, "WC"));
 			return Collections.unmodifiableList(list);
 		}
 		return Collections.emptyList();
@@ -165,28 +165,6 @@ public class GFAAddActionCatalog extends GFAObject implements AAddActionCatalog 
 	}
 
 	@Override
-	public Boolean getcontainsDC() {
-		return this.baseObject.knownKey(ASAtom.getASAtom("DC"));
-	}
-
-	public COSObject getDCValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("DC"));
-		return object;
-	}
-
-	@Override
-	public String getDCType() {
-		COSObject DC = getDCValue();
-		return getObjectType(DC);
-	}
-
-	@Override
-	public Boolean getDCHasTypeDictionary() {
-		COSObject DC = getDCValue();
-		return getHasTypeDictionary(DC);
-	}
-
-	@Override
 	public Boolean getcontainsDP() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("DP"));
 	}
@@ -228,6 +206,28 @@ public class GFAAddActionCatalog extends GFAObject implements AAddActionCatalog 
 	public Boolean getDSHasTypeDictionary() {
 		COSObject DS = getDSValue();
 		return getHasTypeDictionary(DS);
+	}
+
+	@Override
+	public Boolean getcontainsWC() {
+		return this.baseObject.knownKey(ASAtom.getASAtom("WC"));
+	}
+
+	public COSObject getWCValue() {
+		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("WC"));
+		return object;
+	}
+
+	@Override
+	public String getWCType() {
+		COSObject WC = getWCValue();
+		return getObjectType(WC);
+	}
+
+	@Override
+	public Boolean getWCHasTypeDictionary() {
+		COSObject WC = getWCValue();
+		return getHasTypeDictionary(WC);
 	}
 
 	@Override

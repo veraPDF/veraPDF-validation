@@ -33,9 +33,9 @@ public class GFAOptContentLanguage extends GFAObject implements AOptContentLangu
 	}
 
 	@Override
-	public Boolean getLangHasTypeString() {
+	public Boolean getLangHasTypeStringText() {
 		COSObject Lang = getLangValue();
-		return getHasTypeString(Lang);
+		return getHasTypeStringText(Lang);
 	}
 
 	@Override

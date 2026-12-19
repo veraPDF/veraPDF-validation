@@ -47,8 +47,6 @@ public class GFAAnnotWidgetFieldSig extends GFAObject implements AAnnotWidgetFie
 				return getPMD();
 			case "Parent":
 				return getParent();
-			case "RV":
-				return getRV();
 			case "SV":
 				return getSV();
 			case "V":
@@ -912,31 +910,6 @@ public class GFAAnnotWidgetFieldSig extends GFAObject implements AAnnotWidgetFie
 		}
 	}
 
-	private List<AStream> getRV() {
-		switch (StaticContainers.getFlavour()) {
-			case ARLINGTON1_5:
-			case ARLINGTON1_6:
-			case ARLINGTON1_7:
-			case ARLINGTON2_0:
-				return getRV1_5();
-			default:
-				return Collections.emptyList();
-		}
-	}
-
-	private List<AStream> getRV1_5() {
-		COSObject object = getRVValue();
-		if (object == null) {
-			return Collections.emptyList();
-		}
-		if (object.getType() == COSObjType.COS_STREAM) {
-			List<AStream> list = new ArrayList<>(1);
-			list.add(new GFAStream((COSStream)object.getDirectBase(), this.baseObject, "RV"));
-			return Collections.unmodifiableList(list);
-		}
-		return Collections.emptyList();
-	}
-
 	private List<ASigFieldSeedValue> getSV() {
 		switch (StaticContainers.getFlavour()) {
 			case ARLINGTON1_5:
@@ -1296,56 +1269,6 @@ public class GFAAnnotWidgetFieldSig extends GFAObject implements AAnnotWidgetFie
 	public Boolean getContentsHasTypeStringText() {
 		COSObject Contents = getContentsValue();
 		return getHasTypeStringText(Contents);
-	}
-
-	@Override
-	public Boolean getcontainsDA() {
-		if (isContainsInheritableValue(ASAtom.getASAtom("DA"))) {
-			return true;
-		}
-		return this.baseObject.knownKey(ASAtom.getASAtom("DA"));
-	}
-
-	public COSObject getDAValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("DA"));
-		if (object == null || object.empty()) {
-			object = getInheritableValue(ASAtom.getASAtom("DA"));
-		}
-		return object;
-	}
-
-	@Override
-	public String getDAType() {
-		COSObject DA = getDAValue();
-		return getObjectType(DA);
-	}
-
-	@Override
-	public Boolean getDAHasTypeStringByte() {
-		COSObject DA = getDAValue();
-		return getHasTypeStringByte(DA);
-	}
-
-	@Override
-	public Boolean getcontainsDS() {
-		return this.baseObject.knownKey(ASAtom.getASAtom("DS"));
-	}
-
-	public COSObject getDSValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("DS"));
-		return object;
-	}
-
-	@Override
-	public String getDSType() {
-		COSObject DS = getDSValue();
-		return getObjectType(DS);
-	}
-
-	@Override
-	public Boolean getDSHasTypeStringText() {
-		COSObject DS = getDSValue();
-		return getHasTypeStringText(DS);
 	}
 
 	@Override
@@ -1746,84 +1669,6 @@ public class GFAAnnotWidgetFieldSig extends GFAObject implements AAnnotWidgetFie
 	public Boolean getParentHasTypeDictionary() {
 		COSObject Parent = getParentValue();
 		return getHasTypeDictionary(Parent);
-	}
-
-	@Override
-	public Boolean getcontainsQ() {
-		return this.baseObject.knownKey(ASAtom.getASAtom("Q"));
-	}
-
-	public COSObject getQDefaultValue() {
-		switch (StaticContainers.getFlavour()) {
-			case ARLINGTON1_3:
-			case ARLINGTON1_4:
-			case ARLINGTON1_5:
-			case ARLINGTON1_6:
-			case ARLINGTON1_7:
-			case ARLINGTON2_0:
-				return COSInteger.construct(0L);
-		}
-		return null;
-	}
-
-	public COSObject getQValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Q"));
-		if (object == null || object.empty()) {
-			object = getQDefaultValue();
-		}
-		return object;
-	}
-
-	@Override
-	public String getQType() {
-		COSObject Q = getQValue();
-		return getObjectType(Q);
-	}
-
-	@Override
-	public Boolean getQHasTypeInteger() {
-		COSObject Q = getQValue();
-		return getHasTypeInteger(Q);
-	}
-
-	@Override
-	public Long getQIntegerValue() {
-		COSObject Q = getQValue();
-		return getIntegerValue(Q);
-	}
-
-	@Override
-	public Boolean getcontainsRV() {
-		return this.baseObject.knownKey(ASAtom.getASAtom("RV"));
-	}
-
-	public COSObject getRVValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("RV"));
-		return object;
-	}
-
-	@Override
-	public Boolean getisRVIndirect() {
-		COSObject RV = getRVValue();
-		return getisIndirect(RV);
-	}
-
-	@Override
-	public String getRVType() {
-		COSObject RV = getRVValue();
-		return getObjectType(RV);
-	}
-
-	@Override
-	public Boolean getRVHasTypeStream() {
-		COSObject RV = getRVValue();
-		return getHasTypeStream(RV);
-	}
-
-	@Override
-	public Boolean getRVHasTypeStringText() {
-		COSObject RV = getRVValue();
-		return getHasTypeStringText(RV);
 	}
 
 	@Override

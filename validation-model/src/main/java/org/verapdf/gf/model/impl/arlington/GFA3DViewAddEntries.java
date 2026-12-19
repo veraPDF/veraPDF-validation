@@ -405,9 +405,9 @@ public class GFA3DViewAddEntries extends GFAObject implements A3DViewAddEntries 
 	}
 
 	@Override
-	public Boolean getINHasTypeString() {
+	public Boolean getINHasTypeStringText() {
 		COSObject IN = getINValue();
-		return getHasTypeString(IN);
+		return getHasTypeStringText(IN);
 	}
 
 	@Override
@@ -732,9 +732,9 @@ public class GFA3DViewAddEntries extends GFAObject implements A3DViewAddEntries 
 	}
 
 	@Override
-	public Boolean getU3DPathHasTypeString() {
+	public Boolean getU3DPathHasTypeStringText() {
 		COSObject U3DPath = getU3DPathValue();
-		return getHasTypeString(U3DPath);
+		return getHasTypeStringText(U3DPath);
 	}
 
 	@Override
@@ -754,9 +754,9 @@ public class GFA3DViewAddEntries extends GFAObject implements A3DViewAddEntries 
 	}
 
 	@Override
-	public Boolean getXNHasTypeString() {
+	public Boolean getXNHasTypeStringText() {
 		COSObject XN = getXNValue();
-		return getHasTypeString(XN);
+		return getHasTypeStringText(XN);
 	}
 
 }

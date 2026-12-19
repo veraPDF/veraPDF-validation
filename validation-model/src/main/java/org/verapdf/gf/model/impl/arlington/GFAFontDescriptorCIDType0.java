@@ -434,9 +434,9 @@ public class GFAFontDescriptorCIDType0 extends GFAObject implements AFontDescrip
 	}
 
 	@Override
-	public Boolean getFontFamilyHasTypeString() {
+	public Boolean getFontFamilyHasTypeStringByte() {
 		COSObject FontFamily = getFontFamilyValue();
-		return getHasTypeString(FontFamily);
+		return getHasTypeStringByte(FontFamily);
 	}
 
 	@Override

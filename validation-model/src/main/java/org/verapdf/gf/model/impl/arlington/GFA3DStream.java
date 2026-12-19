@@ -528,9 +528,9 @@ public class GFA3DStream extends GFAObject implements A3DStream {
 	}
 
 	@Override
-	public Boolean getDVHasTypeString() {
+	public Boolean getDVHasTypeStringText() {
 		COSObject DV = getDVValue();
-		return getHasTypeString(DV);
+		return getHasTypeStringText(DV);
 	}
 
 	@Override

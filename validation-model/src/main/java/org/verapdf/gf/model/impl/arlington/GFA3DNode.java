@@ -216,9 +216,9 @@ public class GFA3DNode extends GFAObject implements A3DNode {
 	}
 
 	@Override
-	public Boolean getNHasTypeString() {
+	public Boolean getNHasTypeStringText() {
 		COSObject N = getNValue();
-		return getHasTypeString(N);
+		return getHasTypeStringText(N);
 	}
 
 	@Override

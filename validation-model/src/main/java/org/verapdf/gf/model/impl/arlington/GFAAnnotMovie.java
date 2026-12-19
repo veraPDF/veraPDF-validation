@@ -801,9 +801,9 @@ public class GFAAnnotMovie extends GFAObject implements AAnnotMovie {
 	}
 
 	@Override
-	public Boolean getTHasTypeString() {
+	public Boolean getTHasTypeStringText() {
 		COSObject T = getTValue();
-		return getHasTypeString(T);
+		return getHasTypeStringText(T);
 	}
 
 	@Override

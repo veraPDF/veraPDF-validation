@@ -149,42 +149,6 @@ public class GFAEncryptionPublicKey extends GFAObject implements AEncryptionPubl
 	}
 
 	@Override
-	public Boolean getcontainsEncryptMetadata() {
-		return this.baseObject.knownKey(ASAtom.getASAtom("EncryptMetadata"));
-	}
-
-	public COSObject getEncryptMetadataDefaultValue() {
-		switch (StaticContainers.getFlavour()) {
-			case ARLINGTON1_5:
-			case ARLINGTON1_6:
-			case ARLINGTON1_7:
-			case ARLINGTON2_0:
-				return COSBoolean.construct(true);
-		}
-		return null;
-	}
-
-	public COSObject getEncryptMetadataValue() {
-		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("EncryptMetadata"));
-		if (object == null || object.empty()) {
-			object = getEncryptMetadataDefaultValue();
-		}
-		return object;
-	}
-
-	@Override
-	public String getEncryptMetadataType() {
-		COSObject EncryptMetadata = getEncryptMetadataValue();
-		return getObjectType(EncryptMetadata);
-	}
-
-	@Override
-	public Boolean getEncryptMetadataHasTypeBoolean() {
-		COSObject EncryptMetadata = getEncryptMetadataValue();
-		return getHasTypeBoolean(EncryptMetadata);
-	}
-
-	@Override
 	public Boolean getcontainsFilter() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Filter"));
 	}

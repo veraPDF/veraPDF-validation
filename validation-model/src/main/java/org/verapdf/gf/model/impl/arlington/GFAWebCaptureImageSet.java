@@ -133,9 +133,9 @@ public class GFAWebCaptureImageSet extends GFAObject implements AWebCaptureImage
 	}
 
 	@Override
-	public Boolean getCTHasTypeString() {
+	public Boolean getCTHasTypeStringAscii() {
 		COSObject CT = getCTValue();
-		return getHasTypeString(CT);
+		return getHasTypeStringAscii(CT);
 	}
 
 	@Override
@@ -155,9 +155,9 @@ public class GFAWebCaptureImageSet extends GFAObject implements AWebCaptureImage
 	}
 
 	@Override
-	public Boolean getentryIDHasTypeString() {
+	public Boolean getentryIDHasTypeStringByte() {
 		COSObject entryID = getentryIDValue();
-		return getHasTypeString(entryID);
+		return getHasTypeStringByte(entryID);
 	}
 
 	@Override

@@ -503,9 +503,9 @@ public class GFAAnnot3D extends GFAObject implements AAnnot3D {
 	}
 
 	@Override
-	public Boolean getentry3DVHasTypeString() {
+	public Boolean getentry3DVHasTypeStringText() {
 		COSObject entry3DV = getentry3DVValue();
-		return getHasTypeString(entry3DV);
+		return getHasTypeStringText(entry3DV);
 	}
 
 	@Override
