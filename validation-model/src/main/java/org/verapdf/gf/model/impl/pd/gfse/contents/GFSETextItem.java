@@ -34,7 +34,11 @@ public class GFSETextItem extends GFSEGraphicContentItem implements SETextItem {
     private final GFOpTextShow opTextShow;
 
     public GFSETextItem(GFOpTextShow opTextShow, GFSEGroupedContent groupedContent) {
-        super(TEXT_ITEM_TYPE, groupedContent);
+        this(opTextShow, groupedContent, -1);
+    }
+
+    public GFSETextItem(GFOpTextShow opTextShow, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(TEXT_ITEM_TYPE, groupedContent, operatorIndex);
         this.opTextShow = opTextShow;
     }
 
