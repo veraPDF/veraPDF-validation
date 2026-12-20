@@ -37,6 +37,11 @@ public abstract class GFSESimpleContentItem extends GFSEContentItem implements S
         this.groupedContent = groupedContent;
     }
 
+    public GFSESimpleContentItem(String objectType, GFSEGroupedContent groupedContent, int operatorIndex) {
+        super(objectType, operatorIndex >= 0 ? operatorIndex : null);
+        this.groupedContent = groupedContent;
+    }
+
     @Override
     public abstract String getitemType();
 
@@ -98,6 +103,6 @@ public abstract class GFSESimpleContentItem extends GFSEContentItem implements S
     @Override
     public String getExtraContext() {
         Long mcid = groupedContent.getMCID();
-        return mcid != null ? "mcid:" + mcid : null;
+        return appendOperatorIndex(mcid != null ? "mcid:" + mcid : null);
     }
 }

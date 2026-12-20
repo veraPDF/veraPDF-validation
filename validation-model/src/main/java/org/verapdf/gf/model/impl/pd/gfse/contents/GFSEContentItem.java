@@ -29,8 +29,27 @@ import org.verapdf.model.selayer.SEContentItem;
 public abstract class GFSEContentItem extends GenericModelObject implements SEContentItem {
 
     public static final String CONTENT_ITEM = "contentItem";
+    protected final Integer operatorIndex;
 
     public GFSEContentItem(String objectType) {
+        this(objectType, null);
+    }
+
+    public GFSEContentItem(String objectType, Integer operatorIndex) {
         super(objectType);
+        this.operatorIndex = operatorIndex;
+    }
+
+    @Override
+    public String getExtraContext() {
+        return appendOperatorIndex(null);
+    }
+
+    protected final String appendOperatorIndex(String context) {
+        if (operatorIndex == null) {
+            return context;
+        }
+        String operatorContext = "operatorIndex:" + operatorIndex;
+        return context != null ? context + ", " + operatorContext : operatorContext;
     }
 }
