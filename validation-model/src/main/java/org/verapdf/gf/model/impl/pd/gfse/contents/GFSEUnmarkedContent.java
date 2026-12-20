@@ -48,7 +48,19 @@ public class GFSEUnmarkedContent extends GFSEGroupedContent implements SEUnmarke
 
     public GFSEUnmarkedContent(List<Operator> operators, COSObject parentStructElem, List<String> parentsTags, 
                                String defaultLang, boolean isSignature) {
-        super(UNMARKED_CONTENT_TYPE, operators, parentStructElem, parentsTags, defaultLang, isSignature);
+        this(operators, parentStructElem, parentsTags, defaultLang, isSignature, (Integer)null);
+    }
+
+    public GFSEUnmarkedContent(List<Operator> operators, COSObject parentStructElem, List<String> parentsTags,
+                               String defaultLang, boolean isSignature, int operatorIndexOffset) {
+        this(operators, parentStructElem, parentsTags, defaultLang, isSignature,
+                operatorIndexOffset >= 0 ? operatorIndexOffset : null);
+    }
+
+    public GFSEUnmarkedContent(List<Operator> operators, COSObject parentStructElem, List<String> parentsTags,
+                               String defaultLang, boolean isSignature, Integer operatorIndexOffset) {
+        super(UNMARKED_CONTENT_TYPE, operators, parentStructElem, parentsTags, defaultLang, isSignature,
+                operatorIndexOffset, operatorIndexOffset);
     }
 
     @Override
@@ -66,19 +78,21 @@ public class GFSEUnmarkedContent extends GFSEGroupedContent implements SEUnmarke
             return Collections.emptyList();
         }
         List<SEContentItem> list = new ArrayList<>();
-        for (Operator operator : operators) {
+        for (int i = 0; i < operators.size(); i++) {
+            Operator operator = operators.get(i);
+            int operatorIndex = operatorIndexOffset != null ? operatorIndexOffset + i : -1;
             if (operator instanceof GFOpTextShow) {
-                list.add(new GFSETextItem((GFOpTextShow)operator, this));
+                list.add(new GFSETextItem((GFOpTextShow)operator, this, operatorIndex));
             } else if (operator instanceof GFOp_sh) {
-                list.add(new GFSEShadingItem((GFOp_sh)operator, this));
+                list.add(new GFSEShadingItem((GFOp_sh)operator, this, operatorIndex));
             } else if (operator instanceof GFOpPathPaint && !(operator instanceof GFOp_n)) {
-                list.add(new GFSELineArtItem((GFOpPathPaint)operator, this));
+                list.add(new GFSELineArtItem((GFOpPathPaint)operator, this, operatorIndex));
             } else if (operator instanceof GFOp_EI) {
-                list.add(new GFSEInlineImageItem((GFOp_EI)operator, this));
+                list.add(new GFSEInlineImageItem((GFOp_EI)operator, this, operatorIndex));
             } else if (operator instanceof GFOp_Do) {
                 PDXObject xObject = ((GFOp_Do)operator).getXObject();
                 if (xObject != null && ASAtom.IMAGE.getValue().equals(xObject.getSubtype())) {
-                    list.add(new GFSEImageXObjectItem((GFOp_Do)operator, (GFPDXImage)xObject, this));
+                    list.add(new GFSEImageXObjectItem((GFOp_Do)operator, (GFPDXImage)xObject, this, operatorIndex));
                 }
             }
         }
