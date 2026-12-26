@@ -36,7 +36,9 @@ import org.verapdf.pd.structure.PDStructElem;
 import org.verapdf.pd.structure.PDStructTreeNode;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -45,7 +47,10 @@ import java.util.Set;
  */
 public class FileSpecificationKeysHelper {
 
-	private static final Set<COSKey> visitedKeys = new HashSet<>();
+	private final Set<COSKey> visitedKeys = new HashSet<>();
+	// Resource dictionaries are compared by identity: they can be direct objects without a key, and the equality of
+	// dictionaries compares their content. The document returns the same dictionary for every reference to it.
+	private final Set<COSBase> visitedResources = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	public static void registerFileSpecificationKeys(COSDocument document) {
 		PDDocument pdDocument = document.getPDDocument();
@@ -57,11 +62,11 @@ public class FileSpecificationKeysHelper {
 			registerDictionaryAFKeys(catalog.getObject());
 			processStructElements(catalog.getStructTreeRoot());
 		}
+		FileSpecificationKeysHelper helper = new FileSpecificationKeysHelper();
 		List<PDPage> pages = pdDocument.getPages();
 		for (PDPage page : pages) {
-			processPage(page);
+			helper.processPage(page);
 		}
-		visitedKeys.clear();
 	}
 
 	public static void registerFileSpecificationKeys(COSArray array) {
@@ -79,7 +84,7 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void processPage(PDPage page) {
+	private void processPage(PDPage page) {
 		if (page != null) {
 			registerDictionaryAFKeys(page.getObject());
 			for (PDAnnotation annotation : page.getAnnotations()) {
@@ -94,7 +99,7 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void processXObject(PDXObject xObject) {
+	private void processXObject(PDXObject xObject) {
 		if (xObject != null && (!xObject.getObject().isIndirect() || !isKeyVisited(xObject.getObject().getKey()))) {
 			registerDictionaryAFKeys(xObject.getObject());
 			if (ASAtom.FORM.equals(xObject.getType())) {
@@ -148,13 +153,13 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void processExtGState(PDExtGState extGState) {
+	private void processExtGState(PDExtGState extGState) {
 		if (extGState != null && (!extGState.getObject().isIndirect() || !isKeyVisited(extGState.getObject().getKey()))) {
 			processFont(extGState.getFont());
 		}
 	}
 
-	private static void processFont(PDFont font) {
+	private void processFont(PDFont font) {
 		if (font != null
 				&& (!font.getObject().isIndirect() || !isKeyVisited(font.getObject().getKey()))
 				&& ASAtom.TYPE3.equals(font.getSubtype())) {
@@ -162,7 +167,7 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void processPattern(PDPattern pattern) {
+	private void processPattern(PDPattern pattern) {
 		if (pattern != null && (!pattern.getObject().isIndirect() || !isKeyVisited(pattern.getObject().getKey()))) {
 			if (pattern.getPatternType() == 1) {
 				parseResources(((PDTilingPattern) pattern).getResources());
@@ -172,8 +177,8 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void parseResources(PDResources resources) {
-		if (resources != null) {
+	private void parseResources(PDResources resources) {
+		if (resources != null && visitedResources.add(resources.getObject().getDirectBase())) {
 			parseResourcesXObjects(resources);
 			parseResourcesExtGState(resources);
 			parseResourcesPatterns(resources);
@@ -181,21 +186,21 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void parseResourcesPatterns(PDResources resources) {
+	private void parseResourcesPatterns(PDResources resources) {
 		for (ASAtom name : resources.getPatternNames()) {
 			PDPattern pattern = resources.getPattern(name);
 			processPattern(pattern);
 		}
 	}
 
-	private static void parseResourcesExtGState(PDResources resources) {
+	private void parseResourcesExtGState(PDResources resources) {
 		for (ASAtom name : resources.getExtGStateNames()) {
 			PDExtGState extGState = resources.getExtGState(name);
 			processExtGState(extGState);
 		}
 	}
 
-	private static void parseResourcesXObjects(PDResources resources) {
+	private void parseResourcesXObjects(PDResources resources) {
 		for (ASAtom name : resources.getXObjectNames()) {
 			PDXObject xObject = resources.getXObject(name);
 			processXObject(xObject);
@@ -203,7 +208,7 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static void parseResourcesFonts(PDResources resources) {
+	private void parseResourcesFonts(PDResources resources) {
 		for (ASAtom name : resources.getFontNames()) {
 			PDFont font = resources.getFont(name);
 			processFont(font);
@@ -222,7 +227,7 @@ public class FileSpecificationKeysHelper {
 		}
 	}
 
-	private static boolean isKeyVisited(COSKey key) {
+	private boolean isKeyVisited(COSKey key) {
 		if (visitedKeys.contains(key)) {
 			return true;
 		}
