@@ -48,7 +48,7 @@ public class GFANumberFormat extends GFAObject implements ANumberFormat {
 			case ARLINGTON1_6:
 			case ARLINGTON1_7:
 			case ARLINGTON2_0:
-				return COSInteger.construct(16L);
+				return Objects.equals(getFNameValue(), "D") ? COSInteger.construct(100) : Objects.equals(getFNameValue(), "F") ? COSInteger.construct(16) : null;
 		}
 		return null;
 	}
