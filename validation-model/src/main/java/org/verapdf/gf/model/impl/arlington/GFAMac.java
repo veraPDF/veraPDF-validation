@@ -125,4 +125,10 @@ public class GFAMac extends GFAObject implements AMac {
 		return getHasTypeInteger(Subtype);
 	}
 
+	@Override
+	public Boolean getSubtypeHasTypeString() {
+		COSObject Subtype = getSubtypeValue();
+		return getHasTypeString(Subtype);
+	}
+
 }
