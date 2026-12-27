@@ -284,6 +284,8 @@ public class GFAAnnotCaret extends GFAObject implements AAnnotCaret {
 				return new GFAAnnotLink(base, this.baseObject, keyName);
 			case "Movie":
 				return new GFAAnnotMovie(base, this.baseObject, keyName);
+			case "PolyLine":
+				return new GFAAnnotPolyLine(base, this.baseObject, keyName);
 			case "Polygon":
 				return new GFAAnnotPolygon(base, this.baseObject, keyName);
 			case "Popup":
@@ -451,6 +453,8 @@ public class GFAAnnotCaret extends GFAObject implements AAnnotCaret {
 				return new GFAAnnotLink(base, this.baseObject, keyName);
 			case "Movie":
 				return new GFAAnnotMovie(base, this.baseObject, keyName);
+			case "PolyLine":
+				return new GFAAnnotPolyLine(base, this.baseObject, keyName);
 			case "Polygon":
 				return new GFAAnnotPolygon(base, this.baseObject, keyName);
 			case "Popup":
@@ -620,6 +624,8 @@ public class GFAAnnotCaret extends GFAObject implements AAnnotCaret {
 				return new GFAAnnotLink(base, this.baseObject, keyName);
 			case "Movie":
 				return new GFAAnnotMovie(base, this.baseObject, keyName);
+			case "PolyLine":
+				return new GFAAnnotPolyLine(base, this.baseObject, keyName);
 			case "Polygon":
 				return new GFAAnnotPolygon(base, this.baseObject, keyName);
 			case "Popup":
@@ -791,6 +797,8 @@ public class GFAAnnotCaret extends GFAObject implements AAnnotCaret {
 				return new GFAAnnotLink(base, this.baseObject, keyName);
 			case "Movie":
 				return new GFAAnnotMovie(base, this.baseObject, keyName);
+			case "PolyLine":
+				return new GFAAnnotPolyLine(base, this.baseObject, keyName);
 			case "Polygon":
 				return new GFAAnnotPolygon(base, this.baseObject, keyName);
 			case "Popup":

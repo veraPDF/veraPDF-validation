@@ -1220,7 +1220,7 @@ public class GFAActionHide extends GFAObject implements AActionHide {
 		}
 		if (object.getType() == COSObjType.COS_ARRAY) {
 			List<AArrayOfActionHideAnnots> list = new ArrayList<>(1);
-			list.add(new GFAArrayOfActionHideAnnots((COSArray)object.getDirectBase(), this.baseObject, "T"));
+			list.add(new GFAArrayOfActionHideAnnots((COSArray) object.getDirectBase(), this.baseObject, "T"));
 			return Collections.unmodifiableList(list);
 		}
 		if (object.getType() == COSObjType.COS_DICT) {
@@ -1269,8 +1269,18 @@ public class GFAActionHide extends GFAObject implements AActionHide {
 				return new GFAAnnotPopup(base, this.baseObject, keyName);
 			case "PrinterMark":
 				return new GFAAnnotPrinterMark(base, this.baseObject, keyName);
+			case "Projection":
+				if (gethasExtensionADBE_Extn3() != true) {
+					return null;
+				}
+				return new GFAAnnotProjection(base, this.baseObject, keyName);
 			case "Redact":
 				return new GFAAnnotRedact(base, this.baseObject, keyName);
+			case "RichMedia":
+				if (gethasExtensionADBE_Extn3() != true) {
+					return null;
+				}
+				return new GFAAnnotRichMedia(base, this.baseObject, keyName);
 			case "Screen":
 				return new GFAAnnotScreen(base, this.baseObject, keyName);
 			case "Sound":

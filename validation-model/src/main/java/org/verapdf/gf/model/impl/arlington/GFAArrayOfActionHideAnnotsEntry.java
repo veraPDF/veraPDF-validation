@@ -878,8 +878,18 @@ public class GFAArrayOfActionHideAnnotsEntry extends GFAObject implements AArray
 				return new GFAAnnotPopup(base, this.baseObject, keyName);
 			case "PrinterMark":
 				return new GFAAnnotPrinterMark(base, this.baseObject, keyName);
+			case "Projection":
+				if (gethasExtensionADBE_Extn3() != true) {
+					return null;
+				}
+				return new GFAAnnotProjection(base, this.baseObject, keyName);
 			case "Redact":
 				return new GFAAnnotRedact(base, this.baseObject, keyName);
+			case "RichMedia":
+				if (gethasExtensionADBE_Extn3() != true) {
+					return null;
+				}
+				return new GFAAnnotRichMedia(base, this.baseObject, keyName);
 			case "Screen":
 				return new GFAAnnotScreen(base, this.baseObject, keyName);
 			case "Sound":

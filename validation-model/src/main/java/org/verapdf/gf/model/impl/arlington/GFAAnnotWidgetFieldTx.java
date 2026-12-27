@@ -1929,6 +1929,9 @@ public class GFAAnnotWidgetFieldTx extends GFAObject implements AAnnotWidgetFiel
 
 	@Override
 	public Boolean getcontainsQ() {
+		if (isContainsInheritableValue(ASAtom.getASAtom("Q"))) {
+			return true;
+		}
 		return this.baseObject.knownKey(ASAtom.getASAtom("Q"));
 	}
 
@@ -1948,6 +1951,9 @@ public class GFAAnnotWidgetFieldTx extends GFAObject implements AAnnotWidgetFiel
 
 	public COSObject getQValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Q"));
+		if (object == null || object.empty()) {
+			object = getInheritableValue(ASAtom.getASAtom("Q"));
+		}
 		if (object == null || object.empty()) {
 			object = getQDefaultValue();
 		}
