@@ -97,12 +97,6 @@ public class GFADPMEntry extends GFAObject implements ADPMEntry {
 	}
 
 	@Override
-	public Boolean getHasTypeInteger() {
-		COSObject entry = getValue();
-		return getHasTypeInteger(entry);
-	}
-
-	@Override
 	public Boolean getHasTypeName() {
 		COSObject entry = getValue();
 		return getHasTypeName(entry);

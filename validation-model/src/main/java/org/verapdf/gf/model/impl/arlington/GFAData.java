@@ -154,12 +154,6 @@ public class GFAData extends GFAObject implements AData {
 	}
 
 	@Override
-	public Boolean getPrivateHasTypeInteger() {
-		COSObject Private = getPrivateValue();
-		return getHasTypeInteger(Private);
-	}
-
-	@Override
 	public Boolean getPrivateHasTypeName() {
 		COSObject Private = getPrivateValue();
 		return getHasTypeName(Private);

@@ -101,12 +101,6 @@ public class GFADataEntry extends GFAObject implements ADataEntry {
 	}
 
 	@Override
-	public Boolean getHasTypeInteger() {
-		COSObject entry = getValue();
-		return getHasTypeInteger(entry);
-	}
-
-	@Override
 	public Boolean getHasTypeName() {
 		COSObject entry = getValue();
 		return getHasTypeName(entry);

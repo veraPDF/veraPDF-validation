@@ -82,12 +82,6 @@ public class GFARichMediaCommand extends GFAObject implements ARichMediaCommand 
 	}
 
 	@Override
-	public Boolean getAHasTypeInteger() {
-		COSObject A = getAValue();
-		return getHasTypeInteger(A);
-	}
-
-	@Override
 	public Boolean getAHasTypeNumber() {
 		COSObject A = getAValue();
 		return getHasTypeNumber(A);

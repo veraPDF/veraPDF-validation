@@ -74,12 +74,6 @@ public class GFAArrayOfCIDGlyphMetricsW2Entry extends GFAObject implements AArra
 	}
 
 	@Override
-	public Boolean getHasTypeInteger() {
-		COSObject entry = getValue();
-		return getHasTypeInteger(entry);
-	}
-
-	@Override
 	public Boolean getHasTypeNumber() {
 		COSObject entry = getValue();
 		return getHasTypeNumber(entry);
