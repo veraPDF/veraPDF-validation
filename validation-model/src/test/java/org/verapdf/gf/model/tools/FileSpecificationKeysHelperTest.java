@@ -120,6 +120,29 @@ public class FileSpecificationKeysHelperTest {
 				FILE_SPECIFICATION)));
 	}
 
+	@Test
+	public void masksAndAlternatesOfAnImage() throws IOException {
+		assertEquals(keys(9, 10, 11), collectKeys(pdf(1,
+				page("<< /XObject << /X1 4 0 R /X2 5 0 R >> >>"),
+				image("/Mask 6 0 R"),
+				image("/SMask 7 0 R /Alternates [<< /Image 8 0 R >>]"),
+				image("/AF [9 0 R]"),
+				image("/AF [10 0 R]"),
+				image("/AF [11 0 R]"),
+				FILE_SPECIFICATION,
+				FILE_SPECIFICATION,
+				FILE_SPECIFICATION)));
+	}
+
+	@Test
+	public void alternateWithoutAnImage() throws IOException {
+		assertEquals(keys(6), collectKeys(pdf(1,
+				page("<< /XObject << /X1 4 0 R /X2 5 0 R >> >>"),
+				image("/Alternates [<< /Image null >>]"),
+				image("/AF [6 0 R]"),
+				FILE_SPECIFICATION)));
+	}
+
 	/**
 	 * Without a cycle: resources shared by two pages, and the direct resources of 6 0 R and 7 0 R. These are equal down to
 	 * the content of the forms and file specifications they refer to, but lead to different associated files.
@@ -223,6 +246,11 @@ public class FileSpecificationKeysHelperTest {
 
 	private static String form(String entries) {
 		return "<< /Type /XObject /Subtype /Form /BBox [0 0 1 1] /Length 0 " + entries + " >>\nstream\n\nendstream";
+	}
+
+	private static String image(String entries) {
+		return "<< /Type /XObject /Subtype /Image /Width 1 /Height 1 /BitsPerComponent 8 /ColorSpace /DeviceGray"
+				+ " /Length 1 " + entries + " >>\nstream\n0\nendstream";
 	}
 
 	/**

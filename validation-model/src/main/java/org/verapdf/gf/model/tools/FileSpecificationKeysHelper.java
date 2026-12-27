@@ -104,12 +104,15 @@ public class FileSpecificationKeysHelper {
 			registerDictionaryAFKeys(xObject.getObject());
 			if (ASAtom.FORM.equals(xObject.getType())) {
 				parseResources(((PDXForm) xObject).getResources());
-			} else if (ASAtom.FORM.equals(xObject.getType())) {
+			} else if (ASAtom.IMAGE.equals(xObject.getType())) {
 				PDXImage image = (PDXImage) xObject;
 				processXObject(image.getMask());
-				processXObject(image.getMask());
-				for (PDXImage obj : image.getAlternates()) {
-					processXObject(obj);
+				processXObject(image.getSMask());
+				List<PDXImage> alternates = image.getAlternates();
+				if (alternates != null) {
+					for (PDXImage alternate : alternates) {
+						processXObject(alternate);
+					}
 				}
 			}
 		}
