@@ -865,6 +865,9 @@ public class GFAFieldTx extends GFAObject implements AFieldTx {
 
 	@Override
 	public Boolean getcontainsQ() {
+		if (isContainsInheritableValue(ASAtom.getASAtom("Q"))) {
+			return true;
+		}
 		return this.baseObject.knownKey(ASAtom.getASAtom("Q"));
 	}
 
@@ -884,6 +887,9 @@ public class GFAFieldTx extends GFAObject implements AFieldTx {
 
 	public COSObject getQValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Q"));
+		if (object == null || object.empty()) {
+			object = getInheritableValue(ASAtom.getASAtom("Q"));
+		}
 		if (object == null || object.empty()) {
 			object = getQDefaultValue();
 		}

@@ -533,11 +533,17 @@ public class GFAField extends GFAObject implements AField {
 
 	@Override
 	public Boolean getcontainsFf() {
+		if (isContainsInheritableValue(ASAtom.getASAtom("Ff"))) {
+			return true;
+		}
 		return this.baseObject.knownKey(ASAtom.getASAtom("Ff"));
 	}
 
 	public COSObject getFfValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Ff"));
+		if (object == null || object.empty()) {
+			object = getInheritableValue(ASAtom.getASAtom("Ff"));
+		}
 		return object;
 	}
 
