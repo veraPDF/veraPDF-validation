@@ -226,7 +226,7 @@ public class GFAAnnotRedact extends GFAObject implements AAnnotRedact {
 		}
 	}
 
-	private List<AArrayOf_4NumbersColorAnnotation> getIC() {
+	private List<AArrayOf_3RGBNumbers> getIC() {
 		switch (StaticContainers.getFlavour()) {
 			case ARLINGTON1_7:
 			case ARLINGTON2_0:
@@ -236,14 +236,14 @@ public class GFAAnnotRedact extends GFAObject implements AAnnotRedact {
 		}
 	}
 
-	private List<AArrayOf_4NumbersColorAnnotation> getIC1_7() {
+	private List<AArrayOf_3RGBNumbers> getIC1_7() {
 		COSObject object = getICValue();
 		if (object == null) {
 			return Collections.emptyList();
 		}
 		if (object.getType() == COSObjType.COS_ARRAY) {
-			List<AArrayOf_4NumbersColorAnnotation> list = new ArrayList<>(1);
-			list.add(new GFAArrayOf_4NumbersColorAnnotation((COSArray)object.getDirectBase(), this.baseObject, "IC"));
+			List<AArrayOf_3RGBNumbers> list = new ArrayList<>(1);
+			list.add(new GFAArrayOf_3RGBNumbers((COSArray)object.getDirectBase(), this.baseObject, "IC"));
 			return Collections.unmodifiableList(list);
 		}
 		return Collections.emptyList();
