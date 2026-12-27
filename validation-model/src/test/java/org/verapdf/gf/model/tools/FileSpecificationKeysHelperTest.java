@@ -34,6 +34,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -246,7 +247,7 @@ public class FileSpecificationKeysHelperTest {
 	}
 
 	private static void appendObject(StringBuilder file, StringBuilder xref, int number, String object) {
-		xref.append(String.format("%010d 00000 n \n", file.length()));
+		xref.append(String.format(Locale.ROOT, "%010d 00000 n \n", file.length()));
 		file.append(number).append(" 0 obj\n").append(object).append("\nendobj\n");
 	}
 
