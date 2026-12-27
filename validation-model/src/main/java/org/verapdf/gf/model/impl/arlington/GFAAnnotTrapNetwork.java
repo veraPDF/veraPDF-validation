@@ -529,9 +529,9 @@ public class GFAAnnotTrapNetwork extends GFAObject implements AAnnotTrapNetwork 
 	}
 
 	@Override
-	public Boolean getContentsHasTypeString() {
+	public Boolean getContentsHasTypeStringText() {
 		COSObject Contents = getContentsValue();
-		return getHasTypeString(Contents);
+		return getHasTypeStringText(Contents);
 	}
 
 	@Override
@@ -601,9 +601,9 @@ public class GFAAnnotTrapNetwork extends GFAObject implements AAnnotTrapNetwork 
 	}
 
 	@Override
-	public Boolean getLangHasTypeString() {
+	public Boolean getLangHasTypeStringText() {
 		COSObject Lang = getLangValue();
-		return getHasTypeString(Lang);
+		return getHasTypeStringText(Lang);
 	}
 
 	@Override
@@ -651,9 +651,9 @@ public class GFAAnnotTrapNetwork extends GFAObject implements AAnnotTrapNetwork 
 	}
 
 	@Override
-	public Boolean getMHasTypeString() {
+	public Boolean getMHasTypeStringText() {
 		COSObject M = getMValue();
-		return getHasTypeString(M);
+		return getHasTypeStringText(M);
 	}
 
 	@Override
@@ -673,9 +673,9 @@ public class GFAAnnotTrapNetwork extends GFAObject implements AAnnotTrapNetwork 
 	}
 
 	@Override
-	public Boolean getNMHasTypeString() {
+	public Boolean getNMHasTypeStringText() {
 		COSObject NM = getNMValue();
-		return getHasTypeString(NM);
+		return getHasTypeStringText(NM);
 	}
 
 	@Override
