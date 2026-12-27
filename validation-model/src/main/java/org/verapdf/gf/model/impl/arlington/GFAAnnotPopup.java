@@ -1655,6 +1655,12 @@ public class GFAAnnotPopup extends GFAObject implements AAnnotPopup {
 	}
 
 	@Override
+	public Boolean getisParentIndirect() {
+		COSObject Parent = getParentValue();
+		return getisIndirect(Parent);
+	}
+
+	@Override
 	public String getParentType() {
 		COSObject Parent = getParentValue();
 		return getObjectType(Parent);
