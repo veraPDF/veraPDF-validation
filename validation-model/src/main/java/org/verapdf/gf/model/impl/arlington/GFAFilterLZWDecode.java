@@ -155,8 +155,15 @@ public class GFAFilterLZWDecode extends GFAObject implements AFilterLZWDecode {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Predictor"));
 	}
 
+	public COSObject getPredictorDefaultValue() {
+		return COSInteger.construct(1L);
+	}
+
 	public COSObject getPredictorValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Predictor"));
+		if (object == null || object.empty()) {
+			object = getPredictorDefaultValue();
+		}
 		return object;
 	}
 

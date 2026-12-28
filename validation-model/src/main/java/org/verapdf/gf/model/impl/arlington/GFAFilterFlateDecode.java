@@ -150,8 +150,25 @@ public class GFAFilterFlateDecode extends GFAObject implements AFilterFlateDecod
 		return this.baseObject.knownKey(ASAtom.getASAtom("Predictor"));
 	}
 
+	public COSObject getPredictorDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_2:
+			case ARLINGTON1_3:
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSInteger.construct(1L);
+		}
+		return null;
+	}
+
 	public COSObject getPredictorValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Predictor"));
+		if (object == null || object.empty()) {
+			object = getPredictorDefaultValue();
+		}
 		return object;
 	}
 
