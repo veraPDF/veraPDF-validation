@@ -380,12 +380,6 @@ public class GFASignature extends GFAObject implements ASignature {
 	}
 
 	@Override
-	public String getFilterNameValue() {
-		COSObject Filter = getFilterValue();
-		return getNameValue(Filter);
-	}
-
-	@Override
 	public Boolean getcontainsLocation() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Location"));
 	}

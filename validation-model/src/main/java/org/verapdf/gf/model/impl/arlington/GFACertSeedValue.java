@@ -509,10 +509,4 @@ public class GFACertSeedValue extends GFAObject implements ACertSeedValue {
 		return getHasTypeName(URLType);
 	}
 
-	@Override
-	public String getURLTypeNameValue() {
-		COSObject URLType = getURLTypeValue();
-		return getNameValue(URLType);
-	}
-
 }

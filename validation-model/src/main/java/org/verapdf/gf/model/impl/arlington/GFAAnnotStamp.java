@@ -1532,12 +1532,6 @@ public class GFAAnnotStamp extends GFAObject implements AAnnotStamp {
 	}
 
 	@Override
-	public String getNameNameValue() {
-		COSObject Name = getNameValue();
-		return getNameValue(Name);
-	}
-
-	@Override
 	public Boolean getcontainsOC() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("OC"));
 	}

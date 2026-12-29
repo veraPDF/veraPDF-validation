@@ -38,10 +38,4 @@ public class GFAArrayOfCIP4_ContactTypesEntry extends GFAObject implements AArra
 		return getHasTypeName(entry);
 	}
 
-	@Override
-	public String getNameValue() {
-		COSObject entry = getValue();
-		return getNameValue(entry);
-	}
-
 }

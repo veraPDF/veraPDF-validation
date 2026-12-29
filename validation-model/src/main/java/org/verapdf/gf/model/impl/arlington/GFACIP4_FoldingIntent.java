@@ -39,12 +39,6 @@ public class GFACIP4_FoldingIntent extends GFAObject implements ACIP4_FoldingInt
 	}
 
 	@Override
-	public String getCIP4_FoldCatalogNameValue() {
-		COSObject CIP4_FoldCatalog = getCIP4_FoldCatalogValue();
-		return getNameValue(CIP4_FoldCatalog);
-	}
-
-	@Override
 	public Boolean getcontainsCIP4_Orientation() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("CIP4_Orientation"));
 	}

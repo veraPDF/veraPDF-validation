@@ -537,12 +537,6 @@ public class GFAAnnotPrinterMark extends GFAObject implements AAnnotPrinterMark 
 	}
 
 	@Override
-	public String getMNNameValue() {
-		COSObject MN = getMNValue();
-		return getNameValue(MN);
-	}
-
-	@Override
 	public Boolean getcontainsNM() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("NM"));
 	}

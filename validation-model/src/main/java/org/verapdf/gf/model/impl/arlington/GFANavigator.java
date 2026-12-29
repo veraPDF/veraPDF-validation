@@ -349,12 +349,6 @@ public class GFANavigator extends GFAObject implements ANavigator {
 	}
 
 	@Override
-	public String getLayoutNameValue() {
-		COSObject Layout = getLayoutValue();
-		return getNameValue(Layout);
-	}
-
-	@Override
 	public Boolean getcontainsLoadType() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("LoadType"));
 	}

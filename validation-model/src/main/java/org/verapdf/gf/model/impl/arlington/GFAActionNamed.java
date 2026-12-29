@@ -395,12 +395,6 @@ public class GFAActionNamed extends GFAObject implements AActionNamed {
 	}
 
 	@Override
-	public String getNNameValue() {
-		COSObject N = getNValue();
-		return getNameValue(N);
-	}
-
-	@Override
 	public Boolean getcontainsNext() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Next"));
 	}

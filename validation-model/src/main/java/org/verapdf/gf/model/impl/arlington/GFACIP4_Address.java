@@ -97,12 +97,6 @@ public class GFACIP4_Address extends GFAObject implements ACIP4_Address {
 	}
 
 	@Override
-	public String getCIP4_AddressUsageNameValue() {
-		COSObject CIP4_AddressUsage = getCIP4_AddressUsageValue();
-		return getNameValue(CIP4_AddressUsage);
-	}
-
-	@Override
 	public Boolean getcontainsCIP4_City() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("CIP4_City"));
 	}

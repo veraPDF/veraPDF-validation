@@ -425,12 +425,6 @@ public class GFACIP4_Intent extends GFAObject implements ACIP4_Intent {
 	}
 
 	@Override
-	public String getCIP4_ProductTypeNameValue() {
-		COSObject CIP4_ProductType = getCIP4_ProductTypeValue();
-		return getNameValue(CIP4_ProductType);
-	}
-
-	@Override
 	public Boolean getcontainsCIP4_ProductionIntent() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("CIP4_ProductionIntent"));
 	}

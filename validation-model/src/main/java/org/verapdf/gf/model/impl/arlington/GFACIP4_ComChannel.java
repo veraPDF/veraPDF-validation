@@ -75,12 +75,6 @@ public class GFACIP4_ComChannel extends GFAObject implements ACIP4_ComChannel {
 	}
 
 	@Override
-	public String getCIP4_ChannelTypeNameValue() {
-		COSObject CIP4_ChannelType = getCIP4_ChannelTypeValue();
-		return getNameValue(CIP4_ChannelType);
-	}
-
-	@Override
 	public Boolean getcontainsCIP4_ChannelUsage() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("CIP4_ChannelUsage"));
 	}

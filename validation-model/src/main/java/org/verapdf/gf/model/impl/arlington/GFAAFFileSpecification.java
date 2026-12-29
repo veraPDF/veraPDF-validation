@@ -394,12 +394,6 @@ public class GFAAFFileSpecification extends GFAObject implements AAFFileSpecific
 	}
 
 	@Override
-	public String getFSNameValue() {
-		COSObject FS = getFSValue();
-		return getNameValue(FS);
-	}
-
-	@Override
 	public Boolean getcontainsID() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("ID"));
 	}

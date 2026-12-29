@@ -1572,12 +1572,6 @@ public class GFAAnnotFileAttachment extends GFAObject implements AAnnotFileAttac
 	}
 
 	@Override
-	public String getNameNameValue() {
-		COSObject Name = getNameValue();
-		return getNameValue(Name);
-	}
-
-	@Override
 	public Boolean getcontainsOC() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("OC"));
 	}

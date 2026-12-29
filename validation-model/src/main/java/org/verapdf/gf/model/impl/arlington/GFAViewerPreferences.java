@@ -482,20 +482,8 @@ public class GFAViewerPreferences extends GFAObject implements AViewerPreference
 		return this.baseObject.knownKey(ASAtom.getASAtom("PickTrayByPDFSize"));
 	}
 
-	public COSObject getPickTrayByPDFSizeDefaultValue() {
-		switch (StaticContainers.getFlavour()) {
-			case ARLINGTON1_7:
-			case ARLINGTON2_0:
-				return COSBoolean.construct(false);
-		}
-		return null;
-	}
-
 	public COSObject getPickTrayByPDFSizeValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("PickTrayByPDFSize"));
-		if (object == null || object.empty()) {
-			object = getPickTrayByPDFSizeDefaultValue();
-		}
 		return object;
 	}
 
@@ -652,12 +640,6 @@ public class GFAViewerPreferences extends GFAObject implements AViewerPreference
 	public Boolean getPrintScalingHasTypeName() {
 		COSObject PrintScaling = getPrintScalingValue();
 		return getHasTypeName(PrintScaling);
-	}
-
-	@Override
-	public String getPrintScalingNameValue() {
-		COSObject PrintScaling = getPrintScalingValue();
-		return getNameValue(PrintScaling);
 	}
 
 	@Override

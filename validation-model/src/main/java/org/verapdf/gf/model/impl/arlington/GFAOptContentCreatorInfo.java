@@ -61,12 +61,6 @@ public class GFAOptContentCreatorInfo extends GFAObject implements AOptContentCr
 	}
 
 	@Override
-	public String getSubTypeNameValue() {
-		COSObject SubType = getSubTypeValue();
-		return getNameValue(SubType);
-	}
-
-	@Override
 	public Boolean getcontainsSubtype() {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Subtype"));
 	}
@@ -86,12 +80,6 @@ public class GFAOptContentCreatorInfo extends GFAObject implements AOptContentCr
 	public Boolean getSubtypeHasTypeName() {
 		COSObject Subtype = getSubtypeValue();
 		return getHasTypeName(Subtype);
-	}
-
-	@Override
-	public String getSubtypeNameValue() {
-		COSObject Subtype = getSubtypeValue();
-		return getNameValue(Subtype);
 	}
 
 }
