@@ -278,8 +278,25 @@ public class GFAAnnotMovie extends GFAObject implements AAnnotMovie {
 		return this.baseObject.knownKey(ASAtom.getASAtom("A"));
 	}
 
+	public COSObject getADefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_2:
+			case ARLINGTON1_3:
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSBoolean.construct(true);
+		}
+		return null;
+	}
+
 	public COSObject getAValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("A"));
+		if (object == null || object.empty()) {
+			object = getADefaultValue();
+		}
 		return object;
 	}
 

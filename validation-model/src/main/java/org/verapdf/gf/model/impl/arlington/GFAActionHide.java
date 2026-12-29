@@ -1220,7 +1220,7 @@ public class GFAActionHide extends GFAObject implements AActionHide {
 		}
 		if (object.getType() == COSObjType.COS_ARRAY) {
 			List<AArrayOfActionHideAnnots> list = new ArrayList<>(1);
-			list.add(new GFAArrayOfActionHideAnnots((COSArray) object.getDirectBase(), this.baseObject, "T"));
+			list.add(new GFAArrayOfActionHideAnnots((COSArray)object.getDirectBase(), this.baseObject, "T"));
 			return Collections.unmodifiableList(list);
 		}
 		if (object.getType() == COSObjType.COS_DICT) {

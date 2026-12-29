@@ -213,8 +213,20 @@ public class GFASigFieldSeedValue extends GFAObject implements ASigFieldSeedValu
 		return this.baseObject.knownKey(ASAtom.getASAtom("AddRevInfo"));
 	}
 
+	public COSObject getAddRevInfoDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSBoolean.construct(false);
+		}
+		return null;
+	}
+
 	public COSObject getAddRevInfoValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("AddRevInfo"));
+		if (object == null || object.empty()) {
+			object = getAddRevInfoDefaultValue();
+		}
 		return object;
 	}
 
@@ -385,8 +397,20 @@ public class GFASigFieldSeedValue extends GFAObject implements ASigFieldSeedValu
 		return this.baseObject.knownKey(ASAtom.getASAtom("LockDocument"));
 	}
 
+	public COSObject getLockDocumentDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSName.construct("auto");
+		}
+		return null;
+	}
+
 	public COSObject getLockDocumentValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("LockDocument"));
+		if (object == null || object.empty()) {
+			object = getLockDocumentDefaultValue();
+		}
 		return object;
 	}
 

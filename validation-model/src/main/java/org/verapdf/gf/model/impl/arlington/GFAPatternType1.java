@@ -615,8 +615,25 @@ public class GFAPatternType1 extends GFAObject implements APatternType1 {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Matrix"));
 	}
 
+	public COSObject getMatrixDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_2:
+			case ARLINGTON1_3:
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSArray.construct(6, new double[]{1,0,0,1,0,0});
+		}
+		return null;
+	}
+
 	public COSObject getMatrixValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Matrix"));
+		if (object == null || object.empty()) {
+			object = getMatrixDefaultValue();
+		}
 		return object;
 	}
 

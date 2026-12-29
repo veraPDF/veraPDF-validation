@@ -922,8 +922,15 @@ public class GFAXObjectFormType1 extends GFAObject implements AXObjectFormType1 
 		return this.baseObject.knownKey(ASAtom.getASAtom("FormType"));
 	}
 
+	public COSObject getFormTypeDefaultValue() {
+		return COSInteger.construct(1L);
+	}
+
 	public COSObject getFormTypeValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("FormType"));
+		if (object == null || object.empty()) {
+			object = getFormTypeDefaultValue();
+		}
 		return object;
 	}
 

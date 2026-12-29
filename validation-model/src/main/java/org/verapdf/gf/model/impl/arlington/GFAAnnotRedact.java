@@ -1327,8 +1327,20 @@ public class GFAAnnotRedact extends GFAObject implements AAnnotRedact {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Q"));
 	}
 
+	public COSObject getQDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSInteger.construct(0L);
+		}
+		return null;
+	}
+
 	public COSObject getQValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Q"));
+		if (object == null || object.empty()) {
+			object = getQDefaultValue();
+		}
 		return object;
 	}
 
@@ -1513,8 +1525,20 @@ public class GFAAnnotRedact extends GFAObject implements AAnnotRedact {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Repeat"));
 	}
 
+	public COSObject getRepeatDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSBoolean.construct(false);
+		}
+		return null;
+	}
+
 	public COSObject getRepeatValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Repeat"));
+		if (object == null || object.empty()) {
+			object = getRepeatDefaultValue();
+		}
 		return object;
 	}
 

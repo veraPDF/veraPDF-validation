@@ -928,8 +928,23 @@ public class GFAXObjectFormPrinterMark extends GFAObject implements AXObjectForm
 		return this.baseObject.knownKey(ASAtom.getASAtom("FormType"));
 	}
 
+	public COSObject getFormTypeDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSInteger.construct(1L);
+		}
+		return null;
+	}
+
 	public COSObject getFormTypeValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("FormType"));
+		if (object == null || object.empty()) {
+			object = getFormTypeDefaultValue();
+		}
 		return object;
 	}
 

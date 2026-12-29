@@ -1414,10 +1414,27 @@ public class GFAAnnotWidgetField extends GFAObject implements AAnnotWidgetField 
 		return this.baseObject.knownKey(ASAtom.getASAtom("Ff"));
 	}
 
+	public COSObject getFfDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_2:
+			case ARLINGTON1_3:
+			case ARLINGTON1_4:
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSInteger.construct(0L);
+		}
+		return null;
+	}
+
 	public COSObject getFfValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Ff"));
 		if (object == null || object.empty()) {
 			object = getInheritableValue(ASAtom.getASAtom("Ff"));
+		}
+		if (object == null || object.empty()) {
+			object = getFfDefaultValue();
 		}
 		return object;
 	}
