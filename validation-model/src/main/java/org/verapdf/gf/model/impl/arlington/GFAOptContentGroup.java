@@ -133,8 +133,22 @@ public class GFAOptContentGroup extends GFAObject implements AOptContentGroup {
 		return this.baseObject.knownKey(ASAtom.getASAtom("Intent"));
 	}
 
+	public COSObject getIntentDefaultValue() {
+		switch (StaticContainers.getFlavour()) {
+			case ARLINGTON1_5:
+			case ARLINGTON1_6:
+			case ARLINGTON1_7:
+			case ARLINGTON2_0:
+				return COSName.construct("View");
+		}
+		return null;
+	}
+
 	public COSObject getIntentValue() {
 		COSObject object = this.baseObject.getKey(ASAtom.getASAtom("Intent"));
+		if (object == null || object.empty()) {
+			object = getIntentDefaultValue();
+		}
 		return object;
 	}
 
