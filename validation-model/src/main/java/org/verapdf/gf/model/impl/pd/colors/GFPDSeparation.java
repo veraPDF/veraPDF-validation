@@ -48,6 +48,12 @@ public class GFPDSeparation extends GFPDColorSpace implements PDSeparation {
     public static final String ALTERNATE = "alternate";
     public static final String COLORANT_NAME = "colorantName";
 
+    /**
+     * For the first separation of a name: how many of the separations of that name, itself included, are known to be
+     * equivalent to it.
+     */
+    private int numberOfEquivalentSeparations = 1;
+
     public GFPDSeparation(org.verapdf.pd.colors.PDSeparation simplePDObject) {
         super(simplePDObject, SEPARATION_TYPE);
         String name = simplePDObject.getColorantName().getString();
@@ -68,30 +74,26 @@ public class GFPDSeparation extends GFPDColorSpace implements PDSeparation {
             return Boolean.FALSE;
         }
 
-        if (StaticContainers.getSeparations().get(name).size() > 1) {
-            for (GFPDSeparation gfPDSeparation : StaticContainers.getSeparations().get(name)) {
-                if (gfPDSeparation.equals(this)) {
-                    continue;
-                }
-
-                COSObject alternateSpaceToCompare =
-                        ((org.verapdf.pd.colors.PDSeparation) gfPDSeparation.simplePDObject).getAlternate().getObject();
-                COSObject tintTransformToCompare =
-                        ((org.verapdf.pd.colors.PDSeparation) gfPDSeparation.simplePDObject).getCosTintTransform();
-
-                COSObject alternateSpaceCurrent =
-                        ((org.verapdf.pd.colors.PDSeparation) simplePDObject).getAlternate().getObject();
-                COSObject tintTransformCurrent =
-                        ((org.verapdf.pd.colors.PDSeparation) simplePDObject).getCosTintTransform();
-
-                if (!alternateSpaceToCompare.isEquivalentTo(alternateSpaceCurrent) || !tintTransformToCompare.isEquivalentTo(tintTransformCurrent)) {
-                    StaticContainers.getInconsistentSeparations().add(name);
-                    return Boolean.FALSE;
-                }
+        // All separations of a name are the same if each of them is the same as the first one, so each has to be compared
+        // only once and not with every other one.
+        List<GFPDSeparation> separations = StaticContainers.getSeparations().get(name);
+        GFPDSeparation first = separations.get(0);
+        while (first.numberOfEquivalentSeparations < separations.size()) {
+            if (!first.isEquivalentTo(separations.get(first.numberOfEquivalentSeparations))) {
+                StaticContainers.getInconsistentSeparations().add(name);
+                return Boolean.FALSE;
             }
+            first.numberOfEquivalentSeparations++;
         }
 
         return Boolean.TRUE;
+    }
+
+    private boolean isEquivalentTo(GFPDSeparation other) {
+        org.verapdf.pd.colors.PDSeparation separation = (org.verapdf.pd.colors.PDSeparation) simplePDObject;
+        org.verapdf.pd.colors.PDSeparation otherSeparation = (org.verapdf.pd.colors.PDSeparation) other.simplePDObject;
+        return separation.getAlternate().getObject().isEquivalentTo(otherSeparation.getAlternate().getObject())
+                && separation.getCosTintTransform().isEquivalentTo(otherSeparation.getCosTintTransform());
     }
 
     @Override
