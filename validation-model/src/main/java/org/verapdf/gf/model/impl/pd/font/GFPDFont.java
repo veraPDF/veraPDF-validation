@@ -57,6 +57,10 @@ public class GFPDFont extends GFPDResource implements PDFont {
         super(font, type);
         this.renderingMode = renderingMode;
         this.resourceName = resourceName;
+        if (this.id != null && renderingMode != RenderingMode.FILL) {
+            // An object with a known id is not checked again, and what is checked depends on the rendering mode
+            this.id += " " + renderingMode;
+        }
     }
 
     /**
